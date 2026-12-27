@@ -1,9 +1,32 @@
-# beach-king-stunt-racer-android-port
+# Beach King Stunt Racer: Android web app
 
-Installeerbare, offline schil voor de browserversie van Beach King Stunt Racer.
+An installable, offline web app for playing *Beach King Stunt Racer* (Davilex Games) on Android phones and handhelds. The US edition, *Bikini Beach Stunt Racer*, is included as a choice.
 
-Deze map bevat **geen** spelbestanden en geen code van de port. Je kiest zelf het officiële
-[Windows-zipbestand van versie 1.0.4](https://github.com/NostalgiaRealm/Beach-King-Stunt-Racer/releases/tag/v1.0.4);
-de app pakt dat uit naar de lokale opslag van de browser. Er wordt niets geüpload.
+This is an unofficial fan project. It is an app shell around the [browser port by NostalgiaRealm](https://github.com/NostalgiaRealm/Beach-King-Stunt-Racer), not a native Android port.
 
-Hosten: zet deze map op een statische HTTPS-site. Verhoog `VERSION` in `sw.js` bij elke wijziging.
+**This repository contains no game files and no code from the port.** You supply the official release zip yourself. The app unpacks it into your browser's local storage, and nothing is uploaded.
+
+## Install and play
+
+1. Open the [app](https://larsvanbuuren.github.io/beach-king-stunt-racer-android-port/) in a recent version of Chrome and install it.
+2. Download the [Windows zip of version 1.0.4](https://github.com/NostalgiaRealm/Beach-King-Stunt-Racer/releases/download/v1.0.4/beach-king-stunt-racer-a2-1.0.4-windows-x64.zip) (577 MB). Do not extract it.
+3. Choose the zip in the app and wait until it is unpacked. You can then delete the download.
+4. Pick an edition and press **Spelen** (Play), or A on a controller.
+
+Keep about 1.8 GB free during setup. The installed game uses about 615 MB. The app's own menu is currently in Dutch; the game offers English, Dutch, German and French.
+
+## Controls
+
+Touch controls and controllers both work. The on-screen controls disappear when you use a controller and return when you touch the screen. See the port's [full list of controls](https://github.com/NostalgiaRealm/Beach-King-Stunt-Racer/blob/main/docs/browser-controls.md).
+
+## Saves
+
+Save in the game through **Options → Savegames → Save**. Saves stay in your browser, so clearing Chrome's site data deletes them along with the game files. Use the export button in the app to make a backup.
+
+## Status
+
+Tested in desktop Chromium: importing the zip, starting offline, driving in Harbour with a simulated controller, and exporting and importing saves. Not yet tested on a physical Android device.
+
+## Hosting your own copy
+
+Serve this folder from any static HTTPS site. There is no build step. Increase `VERSION` in `sw.js` whenever you change an app file.
