@@ -57,6 +57,6 @@
     const allowed = probe.state === 'running';
     void probe.close();
     if (allowed) { if (!button.disabled) form.requestSubmit(button); }
-    else document.querySelector('main output').textContent = 'Tik op Play om te starten.';
+    else document.querySelector('main output').textContent = /^nl/i.test(navigator.language) ? 'Tik op Play om te starten.' : 'Tap Play to start.';
   });
 })();

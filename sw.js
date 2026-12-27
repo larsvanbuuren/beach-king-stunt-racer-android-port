@@ -1,6 +1,6 @@
 // Levert de app-schil uit de cache en het spel uit de lokale opslag (OPFS).
-const VERSION = 'bk-shell-1'; // Verhoog dit bij elke wijziging aan de schil.
-const SHELL = ['./', 'app.css', 'app.js', 'zip.js', 'boost.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const VERSION = 'bk-shell-2'; // Verhoog dit bij elke wijziging aan de schil.
+const SHELL = ['./', 'app.css', 'app.js', 'zip.js', 'i18n.js', 'boost.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 const BASE = new URL('./', self.location.href);
 const GAME = new URL('game/', BASE).href;
 const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', mjs: 'text/javascript; charset=utf-8',

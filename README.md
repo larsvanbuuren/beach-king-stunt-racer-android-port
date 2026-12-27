@@ -11,9 +11,9 @@ This is an unofficial fan project. It is an app shell around the [browser port b
 1. Open the [app](https://larsvanbuuren.github.io/beach-king-stunt-racer-android-port/) in a recent version of Chrome and install it.
 2. Download the [Windows zip of version 1.0.4](https://github.com/NostalgiaRealm/Beach-King-Stunt-Racer/releases/download/v1.0.4/beach-king-stunt-racer-a2-1.0.4-windows-x64.zip) (577 MB). Do not extract it.
 3. Choose the zip in the app and wait until it is unpacked. You can then delete the download.
-4. Pick an edition and press **Spelen** (Play), or A on a controller.
+4. Pick an edition and press **Play**, or A on a controller.
 
-Keep about 1.8 GB free during setup. The installed game uses about 615 MB. The app's own menu is currently in Dutch; the game offers English, Dutch, German and French.
+Keep about 1.8 GB free during setup. The installed game uses about 615 MB. The app's own menu is in English, or in Dutch on devices set to Dutch. The game offers English, Dutch, German and French.
 
 ## Controls
 

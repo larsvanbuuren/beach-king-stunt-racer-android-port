@@ -1,3 +1,5 @@
+import { t } from './i18n.js';
+
 // Leest een (ongedeeld, niet-zip64) zipbestand zonder het in het geheugen te laden.
 const CRC = new Uint32Array(256).map((_, n) => {
   for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1;
@@ -10,14 +12,14 @@ export async function readEntries(file) {
   const tail = await bytes(file.slice(Math.max(0, file.size - 65557)));
   let end = tail.byteLength - 22;
   while (end >= 0 && tail.getUint32(end, true) !== 0x06054b50) end--;
-  if (end < 0) throw new Error('Dit is geen (compleet) zipbestand. Is de download helemaal klaar?');
+  if (end < 0) throw new Error(t('This is not a complete zip file. Has the download finished?', 'Dit is geen (compleet) zipbestand. Is de download helemaal klaar?'));
   const count = tail.getUint16(end + 10, true);
   const size = tail.getUint32(end + 12, true);
   const start = tail.getUint32(end + 16, true);
   const dir = await bytes(file.slice(start, start + size));
   const entries = [];
   for (let at = 0, i = 0; i < count; i++) {
-    if (dir.getUint32(at, true) !== 0x02014b50) throw new Error('De inhoudsopgave van de zip is beschadigd.');
+    if (dir.getUint32(at, true) !== 0x02014b50) throw new Error(t('The zip file is damaged. Download it again.', 'De inhoudsopgave van de zip is beschadigd.'));
     const nameLength = dir.getUint16(at + 28, true);
     entries.push({
       name: new TextDecoder().decode(new Uint8Array(dir.buffer, at + 46, nameLength)),
@@ -35,11 +37,11 @@ export async function readEntries(file) {
 /** Pakt één bestand uit naar een WritableStream en controleert lengte en CRC. */
 export async function extract(file, entry, writable, onBytes) {
   const head = await bytes(file.slice(entry.offset, entry.offset + 30));
-  if (head.byteLength < 30 || head.getUint32(0, true) !== 0x04034b50) throw new Error('De zip is beschadigd: ' + entry.name);
+  if (head.byteLength < 30 || head.getUint32(0, true) !== 0x04034b50) throw new Error(t('The zip file is damaged: ', 'De zip is beschadigd: ') + entry.name);
   const start = entry.offset + 30 + head.getUint16(26, true) + head.getUint16(28, true);
   let stream = file.slice(start, start + entry.packed).stream();
   if (entry.method === 8) stream = stream.pipeThrough(new DecompressionStream('deflate-raw'));
-  else if (entry.method !== 0) throw new Error('Onbekende compressie: ' + entry.name);
+  else if (entry.method !== 0) throw new Error(t('Unknown compression: ', 'Onbekende compressie: ') + entry.name);
   let crc = 0xffffffff, total = 0;
   await stream.pipeThrough(new TransformStream({
     transform(chunk, controller) {
@@ -50,7 +52,7 @@ export async function extract(file, entry, writable, onBytes) {
     },
     flush() {
       // Een fout hier breekt ook het schrijven af, dus een half bestand blijft nooit staan.
-      if (total !== entry.size || (crc ^ 0xffffffff) >>> 0 !== entry.crc) throw new Error('De zip is beschadigd: ' + entry.name);
+      if (total !== entry.size || (crc ^ 0xffffffff) >>> 0 !== entry.crc) throw new Error(t('The zip file is damaged: ', 'De zip is beschadigd: ') + entry.name);
     },
   })).pipeTo(writable);
 }
