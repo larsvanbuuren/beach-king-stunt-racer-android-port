@@ -1,0 +1,19 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;color:#fff;background:linear-gradient(170deg,#083959,#007c96 66%,#2f9c8f) fixed;font:17px/1.45 system-ui,sans-serif}
+main{max-width:36rem;margin:auto;padding:max(1.5rem,env(safe-area-inset-top)) 1.25rem 2rem}
+h1{margin:0 0 1.25rem;font-size:clamp(2.2rem,9vw,3.6rem);line-height:1;font-style:italic;font-weight:900;text-transform:uppercase}
+h2{margin:0;font-size:1.2rem}
+a{color:#ffdb58}
+section{display:grid;gap:1rem;justify-items:start}
+ol{margin:0;padding-left:1.3rem}
+li+li{margin-top:.4rem}
+button,select{font:inherit;font-weight:700;min-height:48px;padding:.6rem 1.2rem;border:0;border-radius:.5rem;background:#fff;color:#072d43}
+#play,#pick{background:#ffdb58;font-size:1.25rem;min-width:12rem}
+button:disabled{opacity:.6}
+:focus-visible{outline:4px solid #ff7a3d;outline-offset:3px}
+label{display:flex;align-items:center;gap:.75rem}
+progress{width:100%;height:14px;accent-color:#ffdb58}
+#status{min-height:1.5em}
+summary{min-height:48px;display:flex;align-items:center;cursor:pointer;text-decoration:underline}
+.row{display:flex;flex-wrap:wrap;gap:.6rem}
