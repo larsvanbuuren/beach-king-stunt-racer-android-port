@@ -17,7 +17,24 @@ Keep about 1.8 GB free during setup. The installed game uses about 615 MB. The a
 
 ## Controls
 
-Touch controls and controllers both work. The on-screen controls disappear when you use a controller and return when you touch the screen. See the port's [full list of controls](https://github.com/NostalgiaRealm/Beach-King-Stunt-Racer/blob/main/docs/browser-controls.md).
+Touch controls and controllers both work. The on-screen controls disappear when you use a controller and return when you touch the screen.
+
+| Retroid button | Driving | Menus |
+| --- | --- | --- |
+| R2 / L2 | Accelerate / brake and reverse | |
+| Left stick or D-pad | Steer, spin in the air | Move |
+| Right stick | Flip or roll in the air | |
+| B (bottom) | Hold, then release to jump | Select |
+| A (right) | Reset the buggy | Back |
+| Y (left) or Start | Pause | Back |
+| X (top) | Map | |
+| R1 + right stick | Super stunt | |
+| L1 | Handbrake | |
+| L3 | Leave a quarter pipe | |
+| R3 | Show or hide the controls | Show or hide the controls |
+| Select | Graphics and vibration | Graphics and vibration |
+
+On an Xbox controller, A and B are swapped, and so are X and Y. For touch and keyboard, see the port's [full list of controls](https://github.com/NostalgiaRealm/Beach-King-Stunt-Racer/blob/main/docs/browser-controls.md).
 
 ## Saves
 

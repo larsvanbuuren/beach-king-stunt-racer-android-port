@@ -1,6 +1,6 @@
 // Levert de app-schil uit de cache en het spel uit de lokale opslag (OPFS).
-const VERSION = 'bk-shell-2'; // Verhoog dit bij elke wijziging aan de schil.
-const SHELL = ['./', 'app.css', 'app.js', 'zip.js', 'i18n.js', 'boost.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const VERSION = 'bk-shell-3'; // Verhoog dit bij elke wijziging aan de schil.
+const SHELL = ['./', 'app.css', 'app.js', 'zip.js', 'i18n.js', 'controls.js', 'boost.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 const BASE = new URL('./', self.location.href);
 const GAME = new URL('game/', BASE).href;
 const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', mjs: 'text/javascript; charset=utf-8',
@@ -37,7 +37,7 @@ async function game(request, url) {
     ETag: '"local"',
   };
   if (request.mode === 'navigate') {
-    const html = (await file.text()).replace(/<head>/i, '<head><script src="../boost.js"></script><link rel="manifest" href="../manifest.webmanifest">');
+    const html = (await file.text()).replace(/<head>/i, '<head><script src="../controls.js"></script><script src="../boost.js"></script><link rel="manifest" href="../manifest.webmanifest">');
     return new Response(html, { headers });
   }
   const range = /^bytes=(\d+)-(\d*)$/.exec(request.headers.get('Range') ?? '');

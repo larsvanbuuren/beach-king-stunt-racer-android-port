@@ -147,6 +147,8 @@ function play() {
   location.href = 'game/';
 }
 
+$('keys').append(globalThis.bkControls());
+
 const guard = work => async (...args) => { try { await work(...args); } catch (error) { console.error(error); say(t('Something went wrong: ', 'Dat ging mis: ') + error.message); } };
 const chosen = work => guard(async event => { const [file] = event.target.files; event.target.value = ''; if (file) await work(file); });
 $('pick').onclick = () => $('zip').click();
@@ -194,10 +196,15 @@ if (!('serviceWorker' in navigator) || !navigator.storage?.getDirectory || !glob
   say(t('This browser cannot run the app. Use a recent version of Chrome over https.', 'Deze browser kan de app niet draaien. Gebruik een recente Chrome via https.'));
 } else {
   try {
-    await navigator.serviceWorker.register('sw.js');
+    const registration = await navigator.serviceWorker.register('sw.js');
     if (!navigator.serviceWorker.controller) {
       await new Promise(resolve => navigator.serviceWorker.addEventListener('controllerchange', resolve, { once: true }));
     }
+    // Neem een nieuwe versie van de app meteen over, maar nooit tijdens het uitpakken.
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (!busy) location.reload(); });
+    const update = () => { if (!document.hidden) registration.update().catch(() => {}); }; // Offline is prima.
+    document.addEventListener('visibilitychange', update);
+    update();
     await show();
     if (!$('ready').hidden) $('play').focus();
   } catch (error) { console.error(error); say(t('The app could not start: ', 'De app kon niet starten: ') + error.message); }
