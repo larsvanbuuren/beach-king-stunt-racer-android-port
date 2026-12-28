@@ -70,19 +70,13 @@
   document.addEventListener('visibilitychange', awake);
   awake();
 
-  const fullscreen = async () => {
-    if (document.fullscreenElement || matchMedia('(display-mode: fullscreen)').matches) return;
-    try {
-      await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
-      await screen.orientation.lock('landscape');
-    } catch { /* Mag alleen na een aanraking; het spel werkt ook zonder. */ }
-  };
+  // Vraag hier niet zelf om volledig scherm: Chrome op Android toont dan een melding die kan blijven hangen.
+  // De geïnstalleerde app is al beeldvullend (manifest); in een tabblad kan het via het tandwiel.
 
   addEventListener('DOMContentLoaded', async () => {
     const form = document.querySelector('main form');
     form.elements.language.value = edition;
     form.elements.language.dispatchEvent(new Event('change'));
-    form.addEventListener('submit', fullscreen);
     const button = form.querySelector('button');
     while (button.disabled) await new Promise(resolve => setTimeout(resolve, 50));
     // Zonder toestemming voor geluid blijft het spel op "laden" staan. Wacht dan op een tik op Play.

@@ -15,6 +15,8 @@ This is an unofficial fan project. It is an app shell around the [browser port b
 
 Keep about 1.8 GB free during setup. The installed game uses about 615 MB. The app's own menu is in English, or in Dutch on devices set to Dutch. The game offers English, Dutch, German and French.
 
+If you play in a browser tab instead, the cogwheel in the game switches to full screen. Chrome then shows its own message, which [can stay on screen](https://issuetracker.google.com/issues/553126935). Swipe it sideways to dismiss it. The installed app does not need this.
+
 ## Controls
 
 Touch controls and controllers both work. The on-screen controls disappear when you use a controller and return when you touch the screen.
