@@ -8,10 +8,26 @@ This is an unofficial fan project. It is an app shell around the [browser port b
 
 ## Install and play
 
-1. Open the [app](https://larsvanbuuren.github.io/beach-king-stunt-racer-android-port/) in a recent version of Chrome and install it.
-2. Download the [Windows zip of version 1.0.4](https://github.com/NostalgiaRealm/Beach-King-Stunt-Racer/releases/download/v1.0.4/beach-king-stunt-racer-a2-1.0.4-windows-x64.zip) (577 MB). Do not extract it.
-3. Choose the zip in the app and wait until it is unpacked. You can then delete the download.
-4. Pick an edition and press **Play**, or A on a controller.
+There is no APK to download. Chrome installs the app straight from its web page.
+
+### 1. Install the app
+
+1. On your Android device, open **[the app](https://larsvanbuuren.github.io/beach-king-stunt-racer-android-port/)** in an up-to-date version of Chrome.
+2. Open Chrome's menu (the three dots at the top right).
+3. Tap **Add to Home screen** or **Install app**. The name depends on your Chrome version. If Chrome then offers a choice, pick **Install** and not a shortcut.
+4. Wait for the installation to finish, close the Chrome tab and open **Beach King** from your home screen or app list.
+
+The app is installed correctly when it opens without an address bar.
+
+### 2. Add the game
+
+1. Download the [Windows zip of version 1.0.4](https://github.com/NostalgiaRealm/Beach-King-Stunt-Racer/releases/download/v1.0.4/beach-king-stunt-racer-a2-1.0.4-windows-x64.zip) (577 MB) on the same device. The app also links to it. Do not extract it.
+2. In the app, tap **Choose the zip** and select the file, usually in **Downloads**.
+3. Keep the screen open until the app says it is done. You can then delete the zip.
+
+### 3. Play
+
+Pick an edition and press **Play**, or A or B on a controller. From now on the game works offline.
 
 Keep about 1.8 GB free during setup. The installed game uses about 615 MB. The app's own menu is in English, or in Dutch on devices set to Dutch. The game offers English, Dutch, German and French.
 
@@ -44,7 +60,7 @@ Save in the game through **Options → Savegames → Save**. Saves stay in your 
 
 ## Status
 
-Tested in desktop Chromium: importing the zip, starting offline, driving in Harbour with a simulated controller, and exporting and importing saves. Not yet tested on a physical Android device.
+Tested in desktop Chromium: importing the zip, starting offline, driving in Harbour with a simulated controller, and exporting and importing saves. Played on a Retroid Pocket 6, including saving in the game. Other Android devices are largely untested.
 
 ## Hosting your own copy
 
